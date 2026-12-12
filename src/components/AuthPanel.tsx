@@ -76,11 +76,16 @@ export default function AuthPanel() {
 
       if (mode === "signup") {
         const cleanUsername = username.trim().toLowerCase();
-        const { error: signupError } = await supabase.auth.signUp({
+        // Use NEXT_PUBLIC_SITE_URL so the confirmation link always uses
+        // the correct production domain, not whatever origin the browser sees.
+        const siteUrl =
+          process.env.NEXT_PUBLIC_SITE_URL ||
+          window.location.origin;
+        const { data, error: signupError } = await supabase.auth.signUp({
           email: cleanEmail,
           password,
           options: {
-            emailRedirectTo: `${window.location.origin}/auth/callback`,
+            emailRedirectTo: `${siteUrl}/auth/confirm`,
             data: {
               username: cleanUsername,
               avatar_path: "/avatars/penguin.jpg",
@@ -90,6 +95,11 @@ export default function AuthPanel() {
         });
 
         if (signupError) throw signupError;
+
+        if (data.session) {
+          router.refresh();
+          return;
+        }
 
         setNotice("Your account request is ready! Check your inbox and confirm your email before logging in.");
         setMode("login");

@@ -8,6 +8,7 @@ import AssetPicker from "@/components/AssetPicker";
 import ChatWindow from "@/components/ChatWindow";
 import ConversationList from "@/components/ConversationList";
 import DeleteAccountModal from "@/components/DeleteAccountModal";
+import NotificationBell from "@/components/NotificationBell";
 import { PresenceProvider } from "@/components/PresenceContext";
 import { createClient } from "@/lib/supabase/client";
 import type { AvatarAsset, StickerAsset } from "@/lib/sticker-catalog";
@@ -214,6 +215,7 @@ export default function HoshinoDashboard({ user }: { user: Member }) {
             <button className={view === "stickers" ? "nav-active" : ""} onClick={() => { setView("stickers"); setSearch(""); }}>STICKERS</button>
             <button className={view === "settings" ? "nav-active" : ""} onClick={() => { setView("settings"); setSearch(""); }}>OPTIONS</button>
           </nav>
+          <NotificationBell userId={user.id} />
           <button className="window-exit" onClick={signOut} disabled={busySignOut} title="Log out">↪</button>
         </header>
 

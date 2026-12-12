@@ -1,0 +1,1061 @@
+{
+  "packs": [
+    {
+      "id": "monster",
+      "label": "Monster Pixel Drinks",
+      "preview": "/stickers/packs/monster.webp"
+    },
+    {
+      "id": "boba",
+      "label": "Boba Tea",
+      "preview": "/stickers/packs/boba.webp"
+    },
+    {
+      "id": "lightblue",
+      "label": "Blue Accessories",
+      "preview": "/stickers/packs/lightblue.webp"
+    },
+    {
+      "id": "green",
+      "label": "Green Garden",
+      "preview": "/stickers/packs/green.webp"
+    },
+    {
+      "id": "blue",
+      "label": "Blue Galaxy",
+      "preview": "/stickers/packs/blue.webp"
+    },
+    {
+      "id": "pink",
+      "label": "Pink Kawaii",
+      "preview": "/stickers/packs/pink.webp"
+    }
+  ],
+  "stickers": [
+    {
+      "id": "monster-01",
+      "name": "Monster Pixel Drinks 1",
+      "pack": "monster",
+      "packLabel": "Monster Pixel Drinks",
+      "src": "/stickers/items/monster-01.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "monster-02",
+      "name": "Monster Pixel Drinks 2",
+      "pack": "monster",
+      "packLabel": "Monster Pixel Drinks",
+      "src": "/stickers/items/monster-02.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "monster-03",
+      "name": "Monster Pixel Drinks 3",
+      "pack": "monster",
+      "packLabel": "Monster Pixel Drinks",
+      "src": "/stickers/items/monster-03.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "monster-04",
+      "name": "Monster Pixel Drinks 4",
+      "pack": "monster",
+      "packLabel": "Monster Pixel Drinks",
+      "src": "/stickers/items/monster-04.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "monster-05",
+      "name": "Monster Pixel Drinks 5",
+      "pack": "monster",
+      "packLabel": "Monster Pixel Drinks",
+      "src": "/stickers/items/monster-05.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "monster-06",
+      "name": "Monster Pixel Drinks 6",
+      "pack": "monster",
+      "packLabel": "Monster Pixel Drinks",
+      "src": "/stickers/items/monster-06.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "monster-07",
+      "name": "Monster Pixel Drinks 7",
+      "pack": "monster",
+      "packLabel": "Monster Pixel Drinks",
+      "src": "/stickers/items/monster-07.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "monster-08",
+      "name": "Monster Pixel Drinks 8",
+      "pack": "monster",
+      "packLabel": "Monster Pixel Drinks",
+      "src": "/stickers/items/monster-08.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "monster-09",
+      "name": "Monster Pixel Drinks 9",
+      "pack": "monster",
+      "packLabel": "Monster Pixel Drinks",
+      "src": "/stickers/items/monster-09.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "monster-10",
+      "name": "Monster Pixel Drinks 10",
+      "pack": "monster",
+      "packLabel": "Monster Pixel Drinks",
+      "src": "/stickers/items/monster-10.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "monster-11",
+      "name": "Monster Pixel Drinks 11",
+      "pack": "monster",
+      "packLabel": "Monster Pixel Drinks",
+      "src": "/stickers/items/monster-11.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "monster-12",
+      "name": "Monster Pixel Drinks 12",
+      "pack": "monster",
+      "packLabel": "Monster Pixel Drinks",
+      "src": "/stickers/items/monster-12.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "monster-13",
+      "name": "Monster Pixel Drinks 13",
+      "pack": "monster",
+      "packLabel": "Monster Pixel Drinks",
+      "src": "/stickers/items/monster-13.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "monster-14",
+      "name": "Monster Pixel Drinks 14",
+      "pack": "monster",
+      "packLabel": "Monster Pixel Drinks",
+      "src": "/stickers/items/monster-14.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "monster-15",
+      "name": "Monster Pixel Drinks 15",
+      "pack": "monster",
+      "packLabel": "Monster Pixel Drinks",
+      "src": "/stickers/items/monster-15.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "boba-01",
+      "name": "Boba Tea 1",
+      "pack": "boba",
+      "packLabel": "Boba Tea",
+      "src": "/stickers/items/boba-01.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "boba-02",
+      "name": "Boba Tea 2",
+      "pack": "boba",
+      "packLabel": "Boba Tea",
+      "src": "/stickers/items/boba-02.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "boba-03",
+      "name": "Boba Tea 3",
+      "pack": "boba",
+      "packLabel": "Boba Tea",
+      "src": "/stickers/items/boba-03.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "boba-04",
+      "name": "Boba Tea 4",
+      "pack": "boba",
+      "packLabel": "Boba Tea",
+      "src": "/stickers/items/boba-04.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "boba-05",
+      "name": "Boba Tea 5",
+      "pack": "boba",
+      "packLabel": "Boba Tea",
+      "src": "/stickers/items/boba-05.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "boba-06",
+      "name": "Boba Tea 6",
+      "pack": "boba",
+      "packLabel": "Boba Tea",
+      "src": "/stickers/items/boba-06.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "boba-07",
+      "name": "Boba Tea 7",
+      "pack": "boba",
+      "packLabel": "Boba Tea",
+      "src": "/stickers/items/boba-07.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "boba-08",
+      "name": "Boba Tea 8",
+      "pack": "boba",
+      "packLabel": "Boba Tea",
+      "src": "/stickers/items/boba-08.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "boba-09",
+      "name": "Boba Tea 9",
+      "pack": "boba",
+      "packLabel": "Boba Tea",
+      "src": "/stickers/items/boba-09.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "lightblue-01",
+      "name": "Blue Accessories 1",
+      "pack": "lightblue",
+      "packLabel": "Blue Accessories",
+      "src": "/stickers/items/lightblue-01.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "lightblue-02",
+      "name": "Blue Accessories 2",
+      "pack": "lightblue",
+      "packLabel": "Blue Accessories",
+      "src": "/stickers/items/lightblue-02.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "lightblue-03",
+      "name": "Blue Accessories 3",
+      "pack": "lightblue",
+      "packLabel": "Blue Accessories",
+      "src": "/stickers/items/lightblue-03.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "lightblue-04",
+      "name": "Blue Accessories 4",
+      "pack": "lightblue",
+      "packLabel": "Blue Accessories",
+      "src": "/stickers/items/lightblue-04.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "lightblue-05",
+      "name": "Blue Accessories 5",
+      "pack": "lightblue",
+      "packLabel": "Blue Accessories",
+      "src": "/stickers/items/lightblue-05.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "green-01",
+      "name": "Green Garden 1",
+      "pack": "green",
+      "packLabel": "Green Garden",
+      "src": "/stickers/items/green-01.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "green-02",
+      "name": "Green Garden 2",
+      "pack": "green",
+      "packLabel": "Green Garden",
+      "src": "/stickers/items/green-02.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "green-03",
+      "name": "Green Garden 3",
+      "pack": "green",
+      "packLabel": "Green Garden",
+      "src": "/stickers/items/green-03.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "green-04",
+      "name": "Green Garden 4",
+      "pack": "green",
+      "packLabel": "Green Garden",
+      "src": "/stickers/items/green-04.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "green-05",
+      "name": "Green Garden 5",
+      "pack": "green",
+      "packLabel": "Green Garden",
+      "src": "/stickers/items/green-05.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "green-06",
+      "name": "Green Garden 6",
+      "pack": "green",
+      "packLabel": "Green Garden",
+      "src": "/stickers/items/green-06.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "green-07",
+      "name": "Green Garden 7",
+      "pack": "green",
+      "packLabel": "Green Garden",
+      "src": "/stickers/items/green-07.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "green-08",
+      "name": "Green Garden 8",
+      "pack": "green",
+      "packLabel": "Green Garden",
+      "src": "/stickers/items/green-08.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "green-09",
+      "name": "Green Garden 9",
+      "pack": "green",
+      "packLabel": "Green Garden",
+      "src": "/stickers/items/green-09.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "green-10",
+      "name": "Green Garden 10",
+      "pack": "green",
+      "packLabel": "Green Garden",
+      "src": "/stickers/items/green-10.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "green-11",
+      "name": "Green Garden 11",
+      "pack": "green",
+      "packLabel": "Green Garden",
+      "src": "/stickers/items/green-11.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "green-12",
+      "name": "Green Garden 12",
+      "pack": "green",
+      "packLabel": "Green Garden",
+      "src": "/stickers/items/green-12.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "green-13",
+      "name": "Green Garden 13",
+      "pack": "green",
+      "packLabel": "Green Garden",
+      "src": "/stickers/items/green-13.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "green-14",
+      "name": "Green Garden 14",
+      "pack": "green",
+      "packLabel": "Green Garden",
+      "src": "/stickers/items/green-14.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "green-15",
+      "name": "Green Garden 15",
+      "pack": "green",
+      "packLabel": "Green Garden",
+      "src": "/stickers/items/green-15.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "green-16",
+      "name": "Green Garden 16",
+      "pack": "green",
+      "packLabel": "Green Garden",
+      "src": "/stickers/items/green-16.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "green-17",
+      "name": "Green Garden 17",
+      "pack": "green",
+      "packLabel": "Green Garden",
+      "src": "/stickers/items/green-17.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "green-18",
+      "name": "Green Garden 18",
+      "pack": "green",
+      "packLabel": "Green Garden",
+      "src": "/stickers/items/green-18.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "green-19",
+      "name": "Green Garden 19",
+      "pack": "green",
+      "packLabel": "Green Garden",
+      "src": "/stickers/items/green-19.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "green-20",
+      "name": "Green Garden 20",
+      "pack": "green",
+      "packLabel": "Green Garden",
+      "src": "/stickers/items/green-20.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "green-21",
+      "name": "Green Garden 21",
+      "pack": "green",
+      "packLabel": "Green Garden",
+      "src": "/stickers/items/green-21.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "green-22",
+      "name": "Green Garden 22",
+      "pack": "green",
+      "packLabel": "Green Garden",
+      "src": "/stickers/items/green-22.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "blue-01",
+      "name": "Blue Galaxy 1",
+      "pack": "blue",
+      "packLabel": "Blue Galaxy",
+      "src": "/stickers/items/blue-01.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "blue-02",
+      "name": "Blue Galaxy 2",
+      "pack": "blue",
+      "packLabel": "Blue Galaxy",
+      "src": "/stickers/items/blue-02.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "blue-03",
+      "name": "Blue Galaxy 3",
+      "pack": "blue",
+      "packLabel": "Blue Galaxy",
+      "src": "/stickers/items/blue-03.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "blue-04",
+      "name": "Blue Galaxy 4",
+      "pack": "blue",
+      "packLabel": "Blue Galaxy",
+      "src": "/stickers/items/blue-04.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "blue-05",
+      "name": "Blue Galaxy 5",
+      "pack": "blue",
+      "packLabel": "Blue Galaxy",
+      "src": "/stickers/items/blue-05.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "blue-06",
+      "name": "Blue Galaxy 6",
+      "pack": "blue",
+      "packLabel": "Blue Galaxy",
+      "src": "/stickers/items/blue-06.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "blue-07",
+      "name": "Blue Galaxy 7",
+      "pack": "blue",
+      "packLabel": "Blue Galaxy",
+      "src": "/stickers/items/blue-07.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "blue-08",
+      "name": "Blue Galaxy 8",
+      "pack": "blue",
+      "packLabel": "Blue Galaxy",
+      "src": "/stickers/items/blue-08.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "blue-09",
+      "name": "Blue Galaxy 9",
+      "pack": "blue",
+      "packLabel": "Blue Galaxy",
+      "src": "/stickers/items/blue-09.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "blue-10",
+      "name": "Blue Galaxy 10",
+      "pack": "blue",
+      "packLabel": "Blue Galaxy",
+      "src": "/stickers/items/blue-10.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "blue-11",
+      "name": "Blue Galaxy 11",
+      "pack": "blue",
+      "packLabel": "Blue Galaxy",
+      "src": "/stickers/items/blue-11.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "blue-12",
+      "name": "Blue Galaxy 12",
+      "pack": "blue",
+      "packLabel": "Blue Galaxy",
+      "src": "/stickers/items/blue-12.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "blue-13",
+      "name": "Blue Galaxy 13",
+      "pack": "blue",
+      "packLabel": "Blue Galaxy",
+      "src": "/stickers/items/blue-13.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "blue-14",
+      "name": "Blue Galaxy 14",
+      "pack": "blue",
+      "packLabel": "Blue Galaxy",
+      "src": "/stickers/items/blue-14.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "blue-15",
+      "name": "Blue Galaxy 15",
+      "pack": "blue",
+      "packLabel": "Blue Galaxy",
+      "src": "/stickers/items/blue-15.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "blue-16",
+      "name": "Blue Galaxy 16",
+      "pack": "blue",
+      "packLabel": "Blue Galaxy",
+      "src": "/stickers/items/blue-16.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "blue-17",
+      "name": "Blue Galaxy 17",
+      "pack": "blue",
+      "packLabel": "Blue Galaxy",
+      "src": "/stickers/items/blue-17.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "blue-18",
+      "name": "Blue Galaxy 18",
+      "pack": "blue",
+      "packLabel": "Blue Galaxy",
+      "src": "/stickers/items/blue-18.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "blue-19",
+      "name": "Blue Galaxy 19",
+      "pack": "blue",
+      "packLabel": "Blue Galaxy",
+      "src": "/stickers/items/blue-19.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "blue-20",
+      "name": "Blue Galaxy 20",
+      "pack": "blue",
+      "packLabel": "Blue Galaxy",
+      "src": "/stickers/items/blue-20.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "blue-21",
+      "name": "Blue Galaxy 21",
+      "pack": "blue",
+      "packLabel": "Blue Galaxy",
+      "src": "/stickers/items/blue-21.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "blue-22",
+      "name": "Blue Galaxy 22",
+      "pack": "blue",
+      "packLabel": "Blue Galaxy",
+      "src": "/stickers/items/blue-22.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "blue-23",
+      "name": "Blue Galaxy 23",
+      "pack": "blue",
+      "packLabel": "Blue Galaxy",
+      "src": "/stickers/items/blue-23.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "blue-24",
+      "name": "Blue Galaxy 24",
+      "pack": "blue",
+      "packLabel": "Blue Galaxy",
+      "src": "/stickers/items/blue-24.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "blue-25",
+      "name": "Blue Galaxy 25",
+      "pack": "blue",
+      "packLabel": "Blue Galaxy",
+      "src": "/stickers/items/blue-25.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "blue-26",
+      "name": "Blue Galaxy 26",
+      "pack": "blue",
+      "packLabel": "Blue Galaxy",
+      "src": "/stickers/items/blue-26.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "blue-27",
+      "name": "Blue Galaxy 27",
+      "pack": "blue",
+      "packLabel": "Blue Galaxy",
+      "src": "/stickers/items/blue-27.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "blue-28",
+      "name": "Blue Galaxy 28",
+      "pack": "blue",
+      "packLabel": "Blue Galaxy",
+      "src": "/stickers/items/blue-28.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "blue-29",
+      "name": "Blue Galaxy 29",
+      "pack": "blue",
+      "packLabel": "Blue Galaxy",
+      "src": "/stickers/items/blue-29.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "blue-30",
+      "name": "Blue Galaxy 30",
+      "pack": "blue",
+      "packLabel": "Blue Galaxy",
+      "src": "/stickers/items/blue-30.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "blue-31",
+      "name": "Blue Galaxy 31",
+      "pack": "blue",
+      "packLabel": "Blue Galaxy",
+      "src": "/stickers/items/blue-31.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "blue-32",
+      "name": "Blue Galaxy 32",
+      "pack": "blue",
+      "packLabel": "Blue Galaxy",
+      "src": "/stickers/items/blue-32.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "blue-33",
+      "name": "Blue Galaxy 33",
+      "pack": "blue",
+      "packLabel": "Blue Galaxy",
+      "src": "/stickers/items/blue-33.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "blue-34",
+      "name": "Blue Galaxy 34",
+      "pack": "blue",
+      "packLabel": "Blue Galaxy",
+      "src": "/stickers/items/blue-34.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "blue-35",
+      "name": "Blue Galaxy 35",
+      "pack": "blue",
+      "packLabel": "Blue Galaxy",
+      "src": "/stickers/items/blue-35.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-01",
+      "name": "Pink Kawaii 1",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-01.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-02",
+      "name": "Pink Kawaii 2",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-02.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-03",
+      "name": "Pink Kawaii 3",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-03.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-04",
+      "name": "Pink Kawaii 4",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-04.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-05",
+      "name": "Pink Kawaii 5",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-05.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-06",
+      "name": "Pink Kawaii 6",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-06.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-07",
+      "name": "Pink Kawaii 7",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-07.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-08",
+      "name": "Pink Kawaii 8",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-08.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-09",
+      "name": "Pink Kawaii 9",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-09.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-10",
+      "name": "Pink Kawaii 10",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-10.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-11",
+      "name": "Pink Kawaii 11",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-11.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-12",
+      "name": "Pink Kawaii 12",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-12.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-13",
+      "name": "Pink Kawaii 13",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-13.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-14",
+      "name": "Pink Kawaii 14",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-14.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-15",
+      "name": "Pink Kawaii 15",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-15.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-16",
+      "name": "Pink Kawaii 16",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-16.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-17",
+      "name": "Pink Kawaii 17",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-17.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-18",
+      "name": "Pink Kawaii 18",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-18.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-19",
+      "name": "Pink Kawaii 19",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-19.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-20",
+      "name": "Pink Kawaii 20",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-20.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-21",
+      "name": "Pink Kawaii 21",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-21.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-22",
+      "name": "Pink Kawaii 22",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-22.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-23",
+      "name": "Pink Kawaii 23",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-23.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-24",
+      "name": "Pink Kawaii 24",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-24.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-25",
+      "name": "Pink Kawaii 25",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-25.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-26",
+      "name": "Pink Kawaii 26",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-26.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-27",
+      "name": "Pink Kawaii 27",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-27.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-28",
+      "name": "Pink Kawaii 28",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-28.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-29",
+      "name": "Pink Kawaii 29",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-29.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-30",
+      "name": "Pink Kawaii 30",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-30.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-31",
+      "name": "Pink Kawaii 31",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-31.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-32",
+      "name": "Pink Kawaii 32",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-32.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-33",
+      "name": "Pink Kawaii 33",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-33.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-34",
+      "name": "Pink Kawaii 34",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-34.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-35",
+      "name": "Pink Kawaii 35",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-35.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-36",
+      "name": "Pink Kawaii 36",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-36.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-37",
+      "name": "Pink Kawaii 37",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-37.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-38",
+      "name": "Pink Kawaii 38",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-38.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-39",
+      "name": "Pink Kawaii 39",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-39.png",
+      "kind": "sticker"
+    },
+    {
+      "id": "pink-40",
+      "name": "Pink Kawaii 40",
+      "pack": "pink",
+      "packLabel": "Pink Kawaii",
+      "src": "/stickers/items/pink-40.png",
+      "kind": "sticker"
+    }
+  ],
+  "avatars": [
+    { "id": "stitch", "name": "Stitch", "src": "/avatars/stitch.jpg", "group": "portraits" },
+    { "id": "zoro", "name": "Zoro", "src": "/avatars/zoro.jpg", "group": "portraits" },
+    { "id": "lucy", "name": "Lucy", "src": "/avatars/lucy.jpg", "group": "portraits" },
+    { "id": "duck", "name": "Duck", "src": "/avatars/duck.jpg", "group": "portraits" },
+    { "id": "penguin", "name": "Penguin", "src": "/avatars/penguin.jpg", "group": "portraits" },
+    { "id": "blackhoodie", "name": "Black Hoodie", "src": "/avatars/blackhoodie.jpg", "group": "characters" },
+    { "id": "cutecat", "name": "Cute Cat", "src": "/avatars/cutecat.jpg", "group": "characters" },
+    { "id": "dog", "name": "Dog", "src": "/avatars/dog.jpg", "group": "characters" },
+    { "id": "duck-char", "name": "Duck", "src": "/avatars/duck2.jpg", "group": "characters" },
+    { "id": "goji", "name": "Goji", "src": "/avatars/goji.jpg", "group": "characters" },
+    { "id": "headphonegirl", "name": "Headphone Girl", "src": "/avatars/headphonegirl.jpg", "group": "characters" },
+    { "id": "penguin-char", "name": "Penguin", "src": "/avatars/penguin2.jpg", "group": "characters" },
+    { "id": "reddress", "name": "Red Dress", "src": "/avatars/reddress.jpg", "group": "characters" },
+    { "id": "riceball", "name": "Rice Ball", "src": "/avatars/riceball.jpg", "group": "characters" },
+    { "id": "skater", "name": "Skater", "src": "/avatars/skater.jpg", "group": "characters" }
+  ]
+}

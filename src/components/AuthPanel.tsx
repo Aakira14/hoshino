@@ -101,7 +101,7 @@ export default function AuthPanel() {
           return;
         }
 
-        setNotice("Your account request is ready! Check your inbox and confirm your email before logging in.");
+        setNotice("Account created. Now log in with your email and password.");
         setMode("login");
         setPassword("");
         setConfirmPassword("");

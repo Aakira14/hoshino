@@ -579,7 +579,7 @@ img { image-rendering: pixelated; }
 }
 .chat-header-menu-btn:hover { background: #4e3d6a; }
 .chat-header-menu {
-  position: absolute; top: 100%; right: 0; z-index: 20; margin-top: 4px;
+  position: absolute; top: 100%; right: 0; z-index: 20;
   min-width: 190px; background: #2e2650; border: 2px solid #7e6399;
   box-shadow: 3px 3px 0 #181427; display: flex; flex-direction: column;
 }

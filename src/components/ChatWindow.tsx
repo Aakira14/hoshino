@@ -232,6 +232,7 @@ export default function ChatWindow({ currentUserId, recipient, onBack }: Props) 
   const [clearedBefore, setClearedBefore] = useState<Record<string, string>>({});
 
   const scrollRef = useRef<HTMLDivElement>(null);
+  const chatHeaderMenuRef = useRef<HTMLDivElement>(null);
   const channelRef = useRef<RealtimeChannel | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const nearBottomRef = useRef(true);
@@ -253,6 +254,27 @@ export default function ChatWindow({ currentUserId, recipient, onBack }: Props) 
     nearBottomRef.current = true;
     setBelowCount(0);
   }
+
+  // Header options dropdown: close on outside interaction or Escape.
+  // (No hover-based closing: the menu stays open while the cursor moves
+  // between the trigger and the options; click/tap toggle still works.)
+  useEffect(() => {
+    if (!showHeaderMenu) return;
+    function onPointerDown(e: PointerEvent) {
+      if (chatHeaderMenuRef.current && !chatHeaderMenuRef.current.contains(e.target as Node)) {
+        setShowHeaderMenu(false);
+      }
+    }
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") setShowHeaderMenu(false);
+    }
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [showHeaderMenu]);
 
   const isVisibleRef = useRef(
     typeof document !== "undefined" && document.visibilityState === "visible"
@@ -1013,7 +1035,7 @@ export default function ChatWindow({ currentUserId, recipient, onBack }: Props) 
             />
           </>
         )}
-        <div className="chat-header-menu-wrap" onMouseLeave={() => setShowHeaderMenu(false)}>
+        <div className="chat-header-menu-wrap" ref={chatHeaderMenuRef}>
           <button
             className="chat-header-menu-btn"
             title="Conversation options"

@@ -222,6 +222,11 @@ img { image-rendering: pixelated; }
 }
 .main-nav button.nav-active { background: #5d456f; color: #ffe7fa; border-color: #ffe0f7; box-shadow: inset 0 -3px #e5a3d5; }
 .window-exit { background: #f4b2e4; color: #54315e; border: 2px outset #f7d5f2; width: 34px; height: 30px; font-size: 17px; }
+.notification-dropdown {
+  position: absolute; right: 0; top: 30px; width: 300px;
+  max-height: min(60dvh, 420px); overflow-y: auto; overflow-x: hidden; overflow-wrap: break-word;
+  background: #111; color: #fff; padding: 10px; border-radius: 8px; z-index: 50;
+}
 .app-body { display: grid; grid-template-columns: 310px minmax(0,1fr); grid-template-rows: minmax(0,1fr); flex: 1; min-height: 0; overflow: hidden; }
 .sidebar {
   background:
@@ -497,6 +502,7 @@ img { image-rendering: pixelated; }
   .main-logo { min-width: auto; }
   .main-nav { order: 3; width: 100%; overflow-x: auto; }
   .main-nav button { flex: 1; min-width: 72px; }
+  .notification-dropdown { position: fixed; top: 106px; right: 12px; left: auto; width: min(260px, calc(100vw - 24px)); }
   .app-body { grid-template-columns: 1fr; grid-template-rows: minmax(0,auto) minmax(0,1fr); }
   .app-body.full-workspace { grid-template-rows: minmax(0,1fr); }
   .app-body.full-workspace .sidebar { display: none; }

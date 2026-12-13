@@ -96,7 +96,7 @@ export default function NotificationBell({ userId }: { userId: string }) {
     <div style={{ position: "relative" }}>
       <button onClick={() => setOpen((v) => !v)}>🔔 {unreadCount > 0 ? unreadCount : ""}</button>
       {open && (
-        <div style={{ position: "absolute", right: 0, top: 30, width: "min(300px, calc(100vw - 32px))", maxHeight: "min(60dvh, 420px)", overflowY: "auto", background: "#111", color: "#fff", padding: 10, borderRadius: 8, zIndex: 50 }}>
+        <div className="notification-dropdown">
           <div style={{ display: "flex", justifyContent: "space-between" }}>
             <strong>Notifications</strong>
             <button onClick={markAll}>Mark all read</button>

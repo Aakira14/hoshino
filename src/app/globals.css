@@ -498,13 +498,16 @@ img { image-rendering: pixelated; }
   .main-nav { order: 3; width: 100%; overflow-x: auto; }
   .main-nav button { flex: 1; min-width: 72px; }
   .app-body { grid-template-columns: 1fr; grid-template-rows: minmax(0,auto) minmax(0,1fr); }
-  .app-body.chat-open { grid-template-rows: minmax(0,1fr); }
-  .app-body.chat-open .sidebar { display: none; }
+  .app-body.full-workspace { grid-template-rows: minmax(0,1fr); }
+  .app-body.full-workspace .sidebar { display: none; }
   .sidebar { min-height: 0; overflow-y: auto; border-right: 0; border-bottom: 3px solid #b18bc6; }
-  .member-profile-card { display: grid; grid-template-columns: 70px minmax(0,1fr); gap: 9px; align-items: center; }
+  .member-profile-card { grid-template-columns: 70px minmax(0,1fr); gap: 9px; align-items: center; }
   .member-avatar-frame { height: 70px; }
   .member-profile-info { padding: 0; }
   .choose-avatar-link { grid-column: 1 / -1; }
+  .member-profile-card { display: none; }
+  .workspace-tabs { flex-wrap: wrap; gap: 6px; }
+  .panel-heading { flex-wrap: wrap; }
   .contacts-section { margin-top: 9px; }
   .contact-list { max-height: 100px; }
   .mood-section, .sidebar-bottom-note { display: none; }

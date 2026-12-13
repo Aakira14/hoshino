@@ -45,6 +45,8 @@ export default function HoshinoDashboard({ user }: { user: Member }) {
   const [moodDraft, setMoodDraft] = useState(user.mood);
   const [newPassword, setNewPassword] = useState("");
   const [busySignOut, setBusySignOut] = useState(false);
+  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
+  const [signOutError, setSignOutError] = useState("");
   const [showDeleteModal, setShowDeleteModal] = useState(false);
 
   const showToast = useCallback((text: string) => {
@@ -189,10 +191,37 @@ export default function HoshinoDashboard({ user }: { user: Member }) {
   }, [supabase, user.id]);
 
   async function signOut() {
+    if (busySignOut) return;
     setBusySignOut(true);
-    await supabase.auth.signOut();
+    setSignOutError("");
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+      setBusySignOut(false);
+      setSignOutError("Couldn't log out. Please try again.");
+      return;
+    }
+    setShowLogoutConfirm(false);
     router.refresh();
   }
+
+  function closeLogoutConfirm() {
+    if (busySignOut) return;
+    setShowLogoutConfirm(false);
+    setSignOutError("");
+  }
+
+  // Escape closes the logout confirmation dialog
+  useEffect(() => {
+    if (!showLogoutConfirm) return;
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape" && !busySignOut) {
+        setShowLogoutConfirm(false);
+        setSignOutError("");
+      }
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [showLogoutConfirm, busySignOut]);
 
   // Accepts null for archived conversations (deleted participant)
   function openChat(contact: ProfileRow | null) {
@@ -216,7 +245,7 @@ export default function HoshinoDashboard({ user }: { user: Member }) {
             <button className={view === "settings" ? "nav-active" : ""} onClick={() => { setView("settings"); setSearch(""); }}>OPTIONS</button>
           </nav>
           <NotificationBell userId={user.id} />
-          <button className="window-exit" onClick={signOut} disabled={busySignOut} title="Log out">↪</button>
+          <button className="window-exit" onClick={() => { setSignOutError(""); setShowLogoutConfirm(true); }} disabled={busySignOut} title="Log out" aria-label="Log out">↪</button>
         </header>
 
         <div className={view !== "messages" || selectedContact ? "app-body full-workspace" : "app-body"}>
@@ -416,6 +445,35 @@ export default function HoshinoDashboard({ user }: { user: Member }) {
             userEmail={user.email}
             onClose={() => setShowDeleteModal(false)}
           />
+        )}
+
+        {showLogoutConfirm && (
+          <div
+            className="asset-picker-backdrop"
+            role="presentation"
+            onMouseDown={(e) => {
+              if (e.target === e.currentTarget) closeLogoutConfirm();
+            }}
+          >
+            <section className="logout-modal" role="dialog" aria-modal="true" aria-labelledby="logout-modal-title">
+              <header className="logout-modal-header">
+                <span id="logout-modal-title">☾ LOG OUT?</span>
+                <button type="button" aria-label="Close" onClick={closeLogoutConfirm} disabled={busySignOut}>×</button>
+              </header>
+              <div className="delete-modal-body">
+                <p className="logout-question">Are you sure you want to log out?</p>
+                {signOutError && <p className="delete-error">⚠ {signOutError}</p>}
+                <div className="delete-modal-actions">
+                  <button type="button" className="small-pixel-button" onClick={closeLogoutConfirm} disabled={busySignOut} autoFocus>
+                    CANCEL
+                  </button>
+                  <button type="button" className="delete-confirm-btn" onClick={() => void signOut()} disabled={busySignOut}>
+                    {busySignOut ? "LOGGING OUT..." : "LOG OUT"}
+                  </button>
+                </div>
+              </div>
+            </section>
+          </div>
         )}
 
         {picker && (

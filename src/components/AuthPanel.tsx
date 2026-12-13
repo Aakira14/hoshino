@@ -116,7 +116,7 @@ export default function AuthPanel() {
         router.refresh();
       } else {
         const { error: resetError } = await supabase.auth.resetPasswordForEmail(cleanEmail, {
-          redirectTo: `${window.location.origin}/auth/callback?next=/reset-password`
+          redirectTo: `${window.location.origin}/reset-password`
         });
 
         if (resetError) throw resetError;

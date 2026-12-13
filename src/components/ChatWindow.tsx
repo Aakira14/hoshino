@@ -127,19 +127,58 @@ function MsgActions({
   onDeleteForEveryone: (id: string) => void;
 }) {
   const [open, setOpen] = useState(false);
+  const [menuStyle, setMenuStyle] = useState<React.CSSProperties | null>(null);
+  const dotBtnRef = useRef<HTMLButtonElement>(null);
+
+  // Close on viewport resize so a clamped mobile menu never goes stale
+  useEffect(() => {
+    if (!open) return;
+    function onResize() { setOpen(false); }
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, [open]);
+
   // Hide for deleted/system messages and optimistic entries
   if (msg.message_type === "deleted" || msg.message_type === "system" || msg.id.startsWith("opt-")) return null;
+
+  function toggleMenu() {
+    if (open) {
+      setOpen(false);
+      return;
+    }
+    // On mobile the absolutely-positioned menu can overflow the chat body
+    // (clipped by overflow-x:hidden) for short bubbles. Pin it to the
+    // viewport instead, clamped on-screen and flipped above the button
+    // when there is no room below. Desktop keeps the CSS placement.
+    const btn = dotBtnRef.current;
+    if (btn && window.innerWidth <= 650) {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const rect = btn.getBoundingClientRect();
+      const menuW = 190;
+      const menuH = isOwn ? 84 : 48;
+      const left = Math.min(Math.max(rect.left, 8), Math.max(8, vw - menuW - 8));
+      let top = rect.bottom + 4;
+      if (top + menuH > vh - 8) top = Math.max(8, rect.top - menuH - 4);
+      setMenuStyle({ position: "fixed", left, top, right: "auto" });
+    } else {
+      setMenuStyle(null);
+    }
+    setOpen(true);
+  }
+
   return (
     <div className="msg-actions" onMouseLeave={() => setOpen(false)}>
       <button
+        ref={dotBtnRef}
         className="msg-action-dot-btn"
         title="Message actions"
-        onClick={() => setOpen((v) => !v)}
+        onClick={toggleMenu}
         aria-haspopup="true"
         aria-expanded={open}
       >⋯</button>
       {open && (
-        <div className="msg-action-menu" role="menu">
+        <div className="msg-action-menu" role="menu" style={menuStyle ?? undefined}>
           <button role="menuitem" onClick={() => { setOpen(false); onDeleteForMe(msg.id); }}>Delete for me</button>
           {isOwn && (
             <button role="menuitem" className="msg-action-danger" onClick={() => { setOpen(false); onDeleteForEveryone(msg.id); }}>Delete for everyone</button>
@@ -184,6 +223,13 @@ export default function ChatWindow({ currentUserId, recipient, onBack }: Props) 
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [realtimeStatus, setRealtimeStatus] = useState<"connecting" | "connected" | "error">("connecting");
   const [newMessagesBelow, setNewMessagesBelow] = useState(0);
+  const [selecting, setSelecting] = useState(false);
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [confirmDeleteSelected, setConfirmDeleteSelected] = useState(false);
+  const [confirmClear, setConfirmClear] = useState(false);
+  const [showHeaderMenu, setShowHeaderMenu] = useState(false);
+  const [bulkBusy, setBulkBusy] = useState(false);
+  const [clearedBefore, setClearedBefore] = useState<Record<string, string>>({});
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const channelRef = useRef<RealtimeChannel | null>(null);
@@ -413,6 +459,94 @@ export default function ChatWindow({ currentUserId, recipient, onBack }: Props) 
     if (!error) setHiddenMsgIds((prev) => new Set([...prev, msgId]));
   }
 
+  // ── Bulk selection: delete selected for me ──────────────────────────────────
+
+  function isSelectable(msg: Message) {
+    return msg.message_type !== "deleted" && msg.message_type !== "system" && !msg.id.startsWith("opt-");
+  }
+
+  function toggleSelected(id: string) {
+    setSelectedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+
+  function exitSelecting() {
+    setSelecting(false);
+    setSelectedIds(new Set());
+    setConfirmDeleteSelected(false);
+  }
+
+  async function deleteSelectedForMe() {
+    if (selectedIds.size === 0 || bulkBusy) return;
+    setBulkBusy(true);
+    setSendError(null);
+    const ids = [...selectedIds];
+    const results = await Promise.allSettled(
+      ids.map((id) => supabase.rpc("delete_message_for_me", { p_message_id: id }))
+    );
+    const succeeded: string[] = [];
+    const failed: string[] = [];
+    results.forEach((result, i) => {
+      if (result.status === "fulfilled" && !result.value.error) succeeded.push(ids[i]);
+      else failed.push(ids[i]);
+    });
+    setBulkBusy(false);
+    if (succeeded.length > 0) {
+      setHiddenMsgIds((prev) => new Set([...prev, ...succeeded]));
+    }
+    if (failed.length > 0) {
+      setSelectedIds(new Set(failed));
+      setConfirmDeleteSelected(false);
+      setSendError(`Couldn't delete ${failed.length} message${failed.length === 1 ? "" : "s"} for you.`);
+    } else {
+      exitSelecting();
+    }
+  }
+
+  // ── Clear chat for me ───────────────────────────────────────────────────────
+
+  async function handleClearChatForMe() {
+    if (!conversationId || bulkBusy) return;
+    setBulkBusy(true);
+    setSendError(null);
+    setConfirmClear(false);
+
+    // Cutoff from the database itself (no client-clock skew): everything in
+    // this conversation up to the latest message is hidden for this user.
+    // Messages arriving afterwards have later timestamps and show normally.
+    const { data: latest } = await supabase
+      .from("messages")
+      .select("created_at")
+      .eq("conversation_id", conversationId)
+      .order("created_at", { ascending: false })
+      .order("id", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    const cutoff = (latest?.created_at as string | undefined) ?? new Date().toISOString();
+
+    const { error } = await supabase.rpc("clear_conversation_for_me", {
+      p_conversation_id: conversationId,
+    });
+    setBulkBusy(false);
+    if (error) {
+      setSendError("Couldn't clear this chat for you. Please try again.");
+      return;
+    }
+    setClearedBefore((prev) => ({ ...prev, [conversationId]: cutoff }));
+    const { data } = await supabase
+      .from("message_user_deletions")
+      .select("message_id")
+      .eq("user_id", currentUserId);
+    if (data) {
+      setHiddenMsgIds(new Set((data as { message_id: string }[]).map((r) => r.message_id)));
+    }
+    exitSelecting();
+  }
+
   // ── Delete for everyone ─────────────────────────────────────────────────────
 
   async function handleDeleteForEveryone(msgId: string) {
@@ -561,6 +695,11 @@ export default function ChatWindow({ currentUserId, recipient, onBack }: Props) 
       initialScrollPendingRef.current = true;
       nearBottomRef.current = true;
       prependAnchorRef.current = null;
+      setSelecting(false);
+      setSelectedIds(new Set());
+      setConfirmDeleteSelected(false);
+      setConfirmClear(false);
+      setShowHeaderMenu(false);
       if (belowCountRef.current > 0) setBelowCount(0);
     }
 
@@ -801,8 +940,12 @@ export default function ChatWindow({ currentUserId, recipient, onBack }: Props) 
 
   const composerDisabled = isArchived || sending;
 
-  // C-4: Filter per-user hidden messages before render
-  const visibleMessages = messages.filter((m) => !hiddenMsgIds.has(m.id));
+  // C-4: Filter per-user hidden messages before render. Cleared-conversation
+  // cutoff also hides older pages fetched after a "Clear chat for me".
+  const clearCutoff = conversationId ? clearedBefore[conversationId] : undefined;
+  const visibleMessages = messages.filter(
+    (m) => !hiddenMsgIds.has(m.id) && !(clearCutoff && m.created_at <= clearCutoff)
+  );
 
   if (loadingConv) {
     return (
@@ -870,6 +1013,35 @@ export default function ChatWindow({ currentUserId, recipient, onBack }: Props) 
             />
           </>
         )}
+        <div className="chat-header-menu-wrap" onMouseLeave={() => setShowHeaderMenu(false)}>
+          <button
+            className="chat-header-menu-btn"
+            title="Conversation options"
+            aria-haspopup="true"
+            aria-expanded={showHeaderMenu}
+            onClick={() => setShowHeaderMenu((v) => !v)}
+          >⋯</button>
+          {showHeaderMenu && (
+            <div className="chat-header-menu" role="menu">
+              <button
+                role="menuitem"
+                onClick={() => {
+                  setShowHeaderMenu(false);
+                  setConfirmClear(false);
+                  setSelecting(true);
+                }}
+              >Select messages</button>
+              <button
+                role="menuitem"
+                className="msg-action-danger"
+                onClick={() => {
+                  setShowHeaderMenu(false);
+                  setConfirmClear(true);
+                }}
+              >Clear chat for me</button>
+            </div>
+          )}
+        </div>
       </div>
 
       {/* ── Archived notice ────────────────────────────────────────────────── */}
@@ -890,6 +1062,46 @@ export default function ChatWindow({ currentUserId, recipient, onBack }: Props) 
             setShowDisappearing(false);
           }}
         />
+      )}
+
+      {/* ── Bulk-selection bar ─────────────────────────────────────────────── */}
+      {selecting && (
+        <div className="selection-bar">
+          {confirmDeleteSelected ? (
+            <>
+              <span>
+                Delete {selectedIds.size} message{selectedIds.size === 1 ? "" : "s"} for you?
+                They will still be visible to the other person.
+              </span>
+              <button className="small-pixel-button" disabled={bulkBusy} onClick={() => setConfirmDeleteSelected(false)}>CANCEL</button>
+              <button className="delete-confirm-btn" disabled={bulkBusy || selectedIds.size === 0} onClick={() => void deleteSelectedForMe()}>
+                {bulkBusy ? "..." : "DELETE FOR ME"}
+              </button>
+            </>
+          ) : (
+            <>
+              <span>{selectedIds.size} selected</span>
+              <button className="small-pixel-button" onClick={exitSelecting}>Cancel</button>
+              <button className="delete-confirm-btn" disabled={selectedIds.size === 0} onClick={() => setConfirmDeleteSelected(true)}>
+                Delete selected for me
+              </button>
+            </>
+          )}
+        </div>
+      )}
+
+      {/* ── Clear-chat confirmation ────────────────────────────────────────── */}
+      {confirmClear && conversationId && (
+        <div className="selection-bar">
+          <span>
+            Clear all messages from your view of this chat? The other person will
+            still see them, and new messages will appear normally.
+          </span>
+          <button className="small-pixel-button" disabled={bulkBusy} onClick={() => setConfirmClear(false)}>CANCEL</button>
+          <button className="delete-confirm-btn" disabled={bulkBusy} onClick={() => void handleClearChatForMe()}>
+            {bulkBusy ? "..." : "CLEAR CHAT"}
+          </button>
+        </div>
       )}
 
       {/* ── Messages body ──────────────────────────────────────────────────── */}
@@ -916,6 +1128,8 @@ export default function ChatWindow({ currentUserId, recipient, onBack }: Props) 
           visibleMessages.map((msg, i) => {
             const isOwn = msg.sender_id === currentUserId;
             const isOptimistic = msg.id.startsWith("opt-");
+            const selectable = isSelectable(msg);
+            const isSelected = selectedIds.has(msg.id);
             const prevMsg = visibleMessages[i - 1];
             const showDate = i === 0 || !isSameDay(prevMsg.created_at, msg.created_at);
 
@@ -943,7 +1157,20 @@ export default function ChatWindow({ currentUserId, recipient, onBack }: Props) 
                   </div>
                 )}
 
-                <div className={`chat-message-row ${isOwn ? "msg-own" : "msg-other"}`}>
+                <div
+                  className={`chat-message-row ${isOwn ? "msg-own" : "msg-other"}${selecting && selectable ? " row-selectable" : ""}`}
+                  onClick={selecting && selectable ? () => toggleSelected(msg.id) : undefined}
+                >
+                  {selecting && selectable && (
+                    <button
+                      type="button"
+                      role="checkbox"
+                      aria-checked={isSelected}
+                      aria-label={isSelected ? "Deselect message" : "Select message"}
+                      className={`msg-select-check${isSelected ? " checked" : ""}`}
+                      onClick={(e) => { e.stopPropagation(); toggleSelected(msg.id); }}
+                    >{isSelected ? "✓" : ""}</button>
+                  )}
                   {!isOwn && (
                     <div className="msg-avatar">
                       <Image
@@ -963,6 +1190,7 @@ export default function ChatWindow({ currentUserId, recipient, onBack }: Props) 
                       isOwn ? "msg-bubble-own" : "msg-bubble-other",
                       isOptimistic ? "msg-bubble-sending" : "",
                       msg.message_type === "deleted" ? "msg-bubble-deleted" : "",
+                      isSelected ? "msg-bubble-selected" : "",
                     ].filter(Boolean).join(" ")}>
                       {msg.message_type === "deleted" ? (
                         <span className="msg-text msg-deleted-text">☾ This message was deleted.</span>
@@ -1003,12 +1231,14 @@ export default function ChatWindow({ currentUserId, recipient, onBack }: Props) 
                   </div>
 
                   {/* ── C-3: Message action menu ──────────────────────────── */}
-                  <MsgActions
-                    msg={msg}
-                    isOwn={isOwn}
-                    onDeleteForMe={handleDeleteForMe}
-                    onDeleteForEveryone={(id) => setConfirmDeleteId(id)}
-                  />
+                  {!selecting && (
+                    <MsgActions
+                      msg={msg}
+                      isOwn={isOwn}
+                      onDeleteForMe={handleDeleteForMe}
+                      onDeleteForEveryone={(id) => setConfirmDeleteId(id)}
+                    />
+                  )}
                 </div>
               </div>
             );

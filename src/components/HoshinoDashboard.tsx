@@ -219,7 +219,7 @@ export default function HoshinoDashboard({ user }: { user: Member }) {
           <button className="window-exit" onClick={signOut} disabled={busySignOut} title="Log out">↪</button>
         </header>
 
-        <div className="app-body">
+        <div className={view === "messages" && selectedContact ? "app-body chat-open" : "app-body"}>
           <aside className="sidebar">
             <section className="member-profile-card">
               <div className="member-avatar-frame">

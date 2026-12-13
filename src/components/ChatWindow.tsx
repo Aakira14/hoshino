@@ -4,6 +4,7 @@ import Image from "next/image";
 import {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -48,6 +49,8 @@ type Props = {
 };
 
 const PAGE_SIZE = 50;
+const NEAR_BOTTOM_PX = 120;
+const NEAR_TOP_PX = 80;
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -180,10 +183,31 @@ export default function ChatWindow({ currentUserId, recipient, onBack }: Props) 
   const [hiddenMsgIds, setHiddenMsgIds] = useState<Set<string>>(new Set());
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [realtimeStatus, setRealtimeStatus] = useState<"connecting" | "connected" | "error">("connecting");
+  const [newMessagesBelow, setNewMessagesBelow] = useState(0);
 
-  const bottomRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
   const channelRef = useRef<RealtimeChannel | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const nearBottomRef = useRef(true);
+  const belowCountRef = useRef(0);
+  const initialScrollPendingRef = useRef(true);
+  const scrollConvRef = useRef<string | null>(null);
+  const prevIdsRef = useRef<Set<string>>(new Set());
+  const prependAnchorRef = useRef<{ scrollHeight: number; scrollTop: number } | null>(null);
+  const loadingOlderRef = useRef(false);
+
+  const setBelowCount = useCallback((n: number) => {
+    belowCountRef.current = n;
+    setNewMessagesBelow(n);
+  }, []);
+
+  function jumpToLatest() {
+    const el = scrollRef.current;
+    if (el) el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
+    nearBottomRef.current = true;
+    setBelowCount(0);
+  }
+
   const isVisibleRef = useRef(
     typeof document !== "undefined" && document.visibilityState === "visible"
   );
@@ -259,6 +283,7 @@ export default function ChatWindow({ currentUserId, recipient, onBack }: Props) 
       .select("id, conversation_id, sender_id, message_type, body, sticker_path, created_at, delivered_at, seen_at, expires_at, deleted_at")
       .eq("conversation_id", convId)
       .order("created_at", { ascending: false })
+      .order("id", { ascending: false })
       .limit(PAGE_SIZE);
 
     if (error) {
@@ -335,23 +360,50 @@ export default function ChatWindow({ currentUserId, recipient, onBack }: Props) 
   // ── Load older messages (pagination) ───────────────────────────────────────
 
   async function loadOlderMessages() {
-    if (!conversationId || messages.length === 0 || loadingOlder) return;
+    if (!conversationId || messages.length === 0 || loadingOlder || loadingOlderRef.current || !hasOlder) return;
+    loadingOlderRef.current = true;
     setLoadingOlder(true);
-    const oldest = messages[0].created_at;
+    const oldest = messages[0];
     const { data, error } = await supabase
       .from("messages")
       .select("id, conversation_id, sender_id, message_type, body, sticker_path, created_at, delivered_at, seen_at, expires_at, deleted_at")
       .eq("conversation_id", conversationId)
-      .lt("created_at", oldest)
+      .or(`created_at.lt.${oldest.created_at},and(created_at.eq.${oldest.created_at},id.lt.${oldest.id})`)
       .order("created_at", { ascending: false })
+      .order("id", { ascending: false })
       .limit(PAGE_SIZE);
 
-    if (!error && data) {
+    if (!error && data && data.length > 0) {
       const older = (data as Message[]).reverse();
-      setMessages((prev) => [...older, ...prev]);
-      setHasOlder(older.length === PAGE_SIZE);
+      const el = scrollRef.current;
+      if (el) {
+        prependAnchorRef.current = { scrollHeight: el.scrollHeight, scrollTop: el.scrollTop };
+      }
+      setMessages((prev) => {
+        const seen = new Set(prev.map((m) => m.id));
+        const fresh = older.filter((m) => !seen.has(m.id));
+        return [...fresh, ...prev];
+      });
+      setHasOlder(data.length === PAGE_SIZE);
+    } else if (!error) {
+      setHasOlder(false);
     }
+    loadingOlderRef.current = false;
     setLoadingOlder(false);
+  }
+
+  function handleBodyScroll() {
+    const el = scrollRef.current;
+    if (!el) return;
+    const distanceFromBottom = el.scrollHeight - el.scrollTop - el.clientHeight;
+    nearBottomRef.current = distanceFromBottom <= NEAR_BOTTOM_PX;
+    if (nearBottomRef.current && belowCountRef.current > 0) setBelowCount(0);
+    if (
+      el.scrollTop <= NEAR_TOP_PX &&
+      el.scrollHeight > el.clientHeight + NEAR_TOP_PX
+    ) {
+      void loadOlderMessages();
+    }
   }
 
   // ── Delete for me ───────────────────────────────────────────────────────────
@@ -418,7 +470,20 @@ export default function ChatWindow({ currentUserId, recipient, onBack }: Props) 
               return next;
             }
             if (prev.some((m) => m.id === newMsg.id)) return prev;
-            return [...prev, newMsg];
+            const next = [...prev];
+            const newTime = Date.parse(newMsg.created_at);
+            let insertAt = next.length;
+            while (insertAt > 0) {
+              const candidate = next[insertAt - 1];
+              const candidateTime = Date.parse(candidate.created_at);
+              if (candidateTime > newTime || (candidateTime === newTime && candidate.id > newMsg.id)) {
+                insertAt -= 1;
+              } else {
+                break;
+              }
+            }
+            next.splice(insertAt, 0, newMsg);
+            return next;
           });
           // Acknowledge delivery for incoming messages via bulk RPC
           if (newMsg.sender_id !== currentUserId && newMsg.message_type !== "system") {
@@ -487,13 +552,81 @@ export default function ChatWindow({ currentUserId, recipient, onBack }: Props) 
     };
   }, [conversationId, currentUserId, tryDeliver, supabase]);
 
-  // ── Auto-scroll to bottom on new messages ──────────────────────────────────
+  // ── Scroll anchoring: initial bottom, follow tail only when near bottom ───
 
-  useEffect(() => {
-    if (!loadingMsgs) {
-      bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+  useLayoutEffect(() => {
+    if (scrollConvRef.current !== conversationId) {
+      scrollConvRef.current = conversationId;
+      prevIdsRef.current = new Set();
+      initialScrollPendingRef.current = true;
+      nearBottomRef.current = true;
+      prependAnchorRef.current = null;
+      if (belowCountRef.current > 0) setBelowCount(0);
     }
-  }, [messages.length, loadingMsgs]);
+
+    const el = scrollRef.current;
+    if (!el) return;
+
+    const currentIds = new Set(messages.map((m) => m.id));
+
+    if (prependAnchorRef.current) {
+      const anchor = prependAnchorRef.current;
+      prependAnchorRef.current = null;
+      el.scrollTop = anchor.scrollTop + (el.scrollHeight - anchor.scrollHeight);
+      prevIdsRef.current = currentIds;
+      return;
+    }
+
+    if (loadingMsgs || !conversationId) {
+      prevIdsRef.current = currentIds;
+      return;
+    }
+
+    if (initialScrollPendingRef.current) {
+      initialScrollPendingRef.current = false;
+      el.scrollTop = el.scrollHeight;
+      nearBottomRef.current = true;
+      if (belowCountRef.current > 0) setBelowCount(0);
+      prevIdsRef.current = currentIds;
+      return;
+    }
+
+    const prevIds = prevIdsRef.current;
+    prevIdsRef.current = currentIds;
+
+    const tail = messages[messages.length - 1];
+    if (!tail || prevIds.has(tail.id)) return;
+
+    if (tail.sender_id === currentUserId || nearBottomRef.current) {
+      el.scrollTop = el.scrollHeight;
+      nearBottomRef.current = true;
+      if (belowCountRef.current > 0) setBelowCount(0);
+      return;
+    }
+
+    let count = 0;
+    for (let i = messages.length - 1; i >= 0; i -= 1) {
+      if (prevIds.has(messages[i].id)) break;
+      if (messages[i].sender_id !== currentUserId) count += 1;
+    }
+    if (count > 0) setBelowCount(belowCountRef.current + count);
+  }, [messages, loadingMsgs, conversationId, currentUserId, setBelowCount]);
+
+  // Keep the tail pinned on viewport changes (mobile keyboard, URL bar) only
+  // when the user was already near the bottom.
+  useEffect(() => {
+    function onResize() {
+      if (!nearBottomRef.current) return;
+      const el = scrollRef.current;
+      if (el) el.scrollTop = el.scrollHeight;
+    }
+    window.addEventListener("resize", onResize);
+    window.visualViewport?.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("resize", onResize);
+      window.visualViewport?.removeEventListener("resize", onResize);
+    };
+  }, []);
 
   // ── Mark seen ──────────────────────────────────────────────────────────────
 
@@ -760,7 +893,8 @@ export default function ChatWindow({ currentUserId, recipient, onBack }: Props) 
       )}
 
       {/* ── Messages body ──────────────────────────────────────────────────── */}
-      <div className="chat-body">
+      <div className="chat-scroll-wrap">
+      <div className="chat-body" ref={scrollRef} onScroll={handleBodyScroll}>
         {hasOlder && (
           <button
             className="load-older-btn"
@@ -880,7 +1014,12 @@ export default function ChatWindow({ currentUserId, recipient, onBack }: Props) 
             );
           })
         )}
-        <div ref={bottomRef} />
+      </div>
+      {newMessagesBelow > 0 && (
+        <button type="button" className="new-messages-pill" onClick={jumpToLatest}>
+          ↓ {newMessagesBelow} new message{newMessagesBelow === 1 ? "" : "s"}
+        </button>
+      )}
       </div>
 
       {/* ── Send error ─────────────────────────────────────────────────────── */}
